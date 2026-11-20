@@ -99,11 +99,12 @@ jobs:
           WGPU_BACKEND: vulkan
         run: xvfb-run -a -s '-screen 0 1280x720x24' target/debug/examples/primary_window_smoke "$RUNNER_TEMP/primary-window-smoke"
 
-      - name: Save rendered capture evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: primary-window-capture
-          path: ${{ runner.temp }}/primary-window-smoke
+      - name: Report rendered capture evidence
+        run: |
+          set -euo pipefail
+          # Capture evidence is summarised in the run log and never uploaded to
+          # GitHub Actions artifact storage.
+          find "$RUNNER_TEMP/primary-window-smoke" -type f -printf '%s\t%p\n' | sort -nr | head -20
 
       - name: Report visual build storage
         if: always()
