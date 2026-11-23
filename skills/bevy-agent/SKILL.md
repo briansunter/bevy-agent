@@ -24,9 +24,9 @@ Read only the reference needed for the current phase. The complete [counter star
 
 ## Compatibility baseline
 
-This skill's executable starter targets **Bevy Agent 0.0.4**, **Bevy 0.18.1**, and **Rust 1.91+**. Inspect an existing game's manifest and lockfile before adapting it. Do not silently upgrade Bevy or mix companion versions to make an example fit.
+This skill's executable starter targets **Bevy Agent 0.0.5**, **Bevy 0.19.1**, and **Rust 1.95+**. Inspect an existing game's manifest and lockfile before adapting it. Do not silently upgrade Bevy or mix companion versions to make an example fit.
 
-- Use exact matching `=0.0.4` requirements for companion crates at this baseline. There is no umbrella `bevy_agent` package.
+- Use exact matching `=0.0.5` requirements for companion crates at this baseline. There is no umbrella `bevy_agent` package.
 - Cargo package `bevy_agent_cli` installs the binary `agentctl`. Installing it does not start a game.
 - `sample_platformer`, the Python client, and these skills are distributed through Git. The counter is also included in the runner crate.
 - Snapshot/replay artifact format **3**, per-type schema versions, and Cargo versions are independent contracts. Do not infer format compatibility from a package number.

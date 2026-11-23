@@ -389,11 +389,15 @@ fn stable_entity_ids_preserved_and_refs_survive_restore() {
             assert_eq!(map.len(), 2);
             assert!(map.contains_key(&StableEntityId(1)));
             let mut query = world.query::<(&StableEntityId, Option<&RefComponent>)>();
+            // Entity iteration order is not guaranteed: the id-only entity has no
+            // reference, so match on the entity that carries one.
             let found = query.iter(world).any(|(_, reference)| {
-                *reference.unwrap()
-                    == RefComponent {
-                        target: StableEntityId(1),
-                    }
+                reference.is_some_and(|reference| {
+                    *reference
+                        == RefComponent {
+                            target: StableEntityId(1),
+                        }
+                })
             });
             assert!(found, "remap hook must see installed components");
         }),
@@ -654,18 +658,24 @@ fn rollback_failure_surfaces_distinctly_and_marks_fault() {
     assert!(fault.message.contains("rollback failed"));
 }
 
-#[derive(Component, Resource, Clone, Serialize, Deserialize)]
-struct DualRegistration;
+// Bevy 0.19 derives `Component` for every `Resource`, so one Rust type can no
+// longer be registered in both roles. The two types below share one wire type
+// ID, which keeps this test about the registration kind alone.
+#[derive(Component, Clone, Serialize, Deserialize)]
+struct DualRegistrationComponent;
+
+#[derive(Resource, Clone, Serialize, Deserialize)]
+struct DualRegistrationResource;
 
 #[test]
 fn schema_hash_distinguishes_component_and_resource_registration() {
     let mut component_registry = SnapshotRegistry::default();
     component_registry
-        .register_component::<DualRegistration>()
+        .register_component::<DualRegistrationComponent>()
         .unwrap();
     let mut resource_registry = SnapshotRegistry::default();
     resource_registry
-        .register_resource::<DualRegistration>()
+        .register_resource::<DualRegistrationResource>()
         .unwrap();
     assert_ne!(
         component_registry.schema_hash(),
@@ -1101,7 +1111,8 @@ test_identity!(TestComponent, "test.component");
 test_identity!(TestResource, "test.resource");
 test_identity!(OptionalResource, "test.optional_resource");
 test_identity!(RefComponent, "test.reference");
-test_identity!(DualRegistration, "test.dual");
+test_identity!(DualRegistrationComponent, "test.dual");
+test_identity!(DualRegistrationResource, "test.dual");
 test_identity!(RawReference, "test.raw_reference");
 
 mod original_module {

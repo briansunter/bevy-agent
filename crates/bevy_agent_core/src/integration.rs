@@ -27,6 +27,7 @@ impl EnvironmentMetadata {
 type ObservationExtractorFn = dyn Fn(&mut World, ObservationMode) -> Observation + Send + Sync;
 type ChecksumExtractorFn = dyn Fn(&mut World) -> EnvironmentChecksum + Send + Sync;
 
+#[derive(Resource)]
 pub struct AgentObservationExtractor {
     extract: Box<ObservationExtractorFn>,
 }
@@ -46,8 +47,7 @@ impl AgentObservationExtractor {
     }
 }
 
-impl Resource for AgentObservationExtractor {}
-
+#[derive(Resource)]
 pub struct AgentChecksumExtractor {
     extract: Box<ChecksumExtractorFn>,
 }
@@ -66,8 +66,6 @@ impl AgentChecksumExtractor {
         (self.extract)(world)
     }
 }
-
-impl Resource for AgentChecksumExtractor {}
 
 pub trait AgentControlAppExt {
     fn insert_observation_extractor<F>(&mut self, extract: F) -> &mut Self

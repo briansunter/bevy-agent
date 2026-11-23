@@ -5,11 +5,11 @@ Use a remote server when your agent or test harness runs in another process. The
 ## 1. Install the client
 
 ```sh
-cargo install bevy_agent_cli --version 0.0.4 --locked
+cargo install bevy_agent_cli --version 0.0.5 --locked
 agentctl --version
 ```
 
-Expected: `agentctl 0.0.4`. The package is `bevy_agent_cli`; the executable is `agentctl`. The crates.io package named `agentctl` belongs to another project.
+Expected: `agentctl 0.0.5`. The package is `bevy_agent_cli`; the executable is `agentctl`. The crates.io package named `agentctl` belongs to another project.
 
 ## 2. Start a complete game server
 
@@ -77,7 +77,7 @@ The observation should describe the saved state again. For history navigation an
 
 ## Add a server to your own environment
 
-Add `bevy_agent_remote = "=0.0.4"` to the [getting-started manifest](../getting-started.md#_1-create-a-small-rust-project). After building your `AgentApp`:
+Add `bevy_agent_remote = "=0.0.5"` to the [getting-started manifest](../getting-started.md#_1-create-a-small-rust-project). After building your `AgentApp`:
 
 ```rust
 use bevy_agent_remote::{HttpRemoteServer, JsonRpcBridge, RemoteSecurity};

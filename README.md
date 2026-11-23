@@ -10,7 +10,7 @@ Bevy Agent gives a game or simulation an explicit control loop: reset an episode
 
 | Release | Bevy | Rust | License |
 | --- | --- | --- | --- |
-| **0.0.4 · experimental** | **0.18.1** | **1.91+** | MIT or Apache-2.0 |
+| **0.0.5 · experimental** | **0.19.1** | **1.95+** | MIT or Apache-2.0 |
 
 APIs may change before 1.0. Pin companion crates to the same exact version. The runtime is headless by default; rendering is optional.
 
@@ -64,10 +64,10 @@ For a new Rust environment, begin with:
 
 ```toml
 [dependencies]
-bevy = { version = "=0.18.1", default-features = false, features = ["std", "bevy_log", "bevy_state", "serialize"] }
-bevy_agent_core = "=0.0.4"
-bevy_agent_runner = "=0.0.4"
-bevy_agent_snapshot = "=0.0.4"
+bevy = { version = "=0.19.1", default-features = false, features = ["std", "bevy_log", "bevy_state", "serialize"] }
+bevy_agent_core = "=0.0.5"
+bevy_agent_runner = "=0.0.5"
+bevy_agent_snapshot = "=0.0.5"
 ```
 
 The [getting-started guide](https://briansunter.github.io/bevy-agent/getting-started.html) supplies the complete manifest and app, including serialization dependencies. Install `AgentControlPlugins::default()`, run gameplay in `AgentTick`, register snapshot state, and provide observation and checksum extractors. There is no umbrella `bevy_agent` crate.
@@ -83,7 +83,7 @@ cargo run -p sample_platformer --example remote_http --locked -- 127.0.0.1:4000 
 In a second terminal:
 
 ```sh
-cargo install bevy_agent_cli --version 0.0.4 --locked
+cargo install bevy_agent_cli --version 0.0.5 --locked
 agentctl info
 agentctl action-space
 agentctl reset --seed 42
@@ -97,12 +97,12 @@ The Cargo package **`bevy_agent_cli`** installs **`agentctl`**. The CLI connects
 
 | Crate | Responsibility |
 | --- | --- |
-| [bevy_agent_core](https://crates.io/crates/bevy_agent_core/0.0.4) | Schedules, actions, clock, RNG, observations, rewards, checksums |
-| [bevy_agent_snapshot](https://crates.io/crates/bevy_agent_snapshot/0.0.4) | Registered gameplay state, validated snapshots and restore |
-| [bevy_agent_replay](https://crates.io/crates/bevy_agent_replay/0.0.4) | Input logs, checkpoints, branching timeline topology |
-| [bevy_agent_runner](https://crates.io/crates/bevy_agent_runner/0.0.4) | `AgentApp`, plugin composition, stepping, history, capture |
-| [bevy_agent_remote](https://crates.io/crates/bevy_agent_remote/0.0.4) | JSON-RPC over HTTP, WebSocket, and stdio |
-| [bevy_agent_cli](https://crates.io/crates/bevy_agent_cli/0.0.4) | The `agentctl` command-line client |
+| [bevy_agent_core](https://crates.io/crates/bevy_agent_core/0.0.5) | Schedules, actions, clock, RNG, observations, rewards, checksums |
+| [bevy_agent_snapshot](https://crates.io/crates/bevy_agent_snapshot/0.0.5) | Registered gameplay state, validated snapshots and restore |
+| [bevy_agent_replay](https://crates.io/crates/bevy_agent_replay/0.0.5) | Input logs, checkpoints, branching timeline topology |
+| [bevy_agent_runner](https://crates.io/crates/bevy_agent_runner/0.0.5) | `AgentApp`, plugin composition, stepping, history, capture |
+| [bevy_agent_remote](https://crates.io/crates/bevy_agent_remote/0.0.5) | JSON-RPC over HTTP, WebSocket, and stdio |
+| [bevy_agent_cli](https://crates.io/crates/bevy_agent_cli/0.0.5) | The `agentctl` command-line client |
 
 [Choose dependencies and features →](https://briansunter.github.io/bevy-agent/reference/crates.html)
 

@@ -40,11 +40,11 @@ The starter needs no GPU, server, API key, or model. It demonstrates:
 
 | Need | Direct dependency |
 | --- | --- |
-| Actions, schedules, clock, metadata, observations | `bevy_agent_core = "=0.0.4"` |
-| Snapshot registration and type identities | `bevy_agent_snapshot = "=0.0.4"` |
-| Composed plugins and `AgentApp` | `bevy_agent_runner = "=0.0.4"` |
-| Replay types used directly by your code | `bevy_agent_replay = "=0.0.4"` |
-| HTTP, WebSocket, or stdio server | `bevy_agent_remote = "=0.0.4"` |
+| Actions, schedules, clock, metadata, observations | `bevy_agent_core = "=0.0.5"` |
+| Snapshot registration and type identities | `bevy_agent_snapshot = "=0.0.5"` |
+| Composed plugins and `AgentApp` | `bevy_agent_runner = "=0.0.5"` |
+| Replay types used directly by your code | `bevy_agent_replay = "=0.0.5"` |
+| HTTP, WebSocket, or stdio server | `bevy_agent_remote = "=0.0.5"` |
 
 The starter manifest includes Bevy and serialization dependencies. For checkout/path dependencies, keep the same version of all companion crates. Do not patch one crate to a different release while leaving the others in the registry.
 
@@ -57,7 +57,7 @@ git clone https://github.com/briansunter/bevy-agent.git
 cd bevy-agent
 ```
 
-Inspect the checked-out version before running these commands; the repository may be newer than this skill's baseline. For exactly this baseline, use the `v0.0.4` tag in a fresh clone or separate checkout, preserving existing local work.
+Inspect the checked-out version before running these commands; the repository may be newer than this skill's baseline. For exactly this baseline, use the `v0.0.5` tag in a fresh clone or separate checkout, preserving existing local work.
 
 ```sh
 cargo run -p bevy_agent_runner --example counter --locked
@@ -70,11 +70,11 @@ The platformer supplies real movement, collisions, rewards, and terminal behavio
 ## Install the remote client
 
 ```sh
-cargo install bevy_agent_cli --version 0.0.4 --locked
+cargo install bevy_agent_cli --version 0.0.5 --locked
 agentctl --version
 ```
 
-Expected: `agentctl 0.0.4`. The package named `agentctl` on crates.io is unrelated. An existing compatible CLI may be reused; inspect `--help` and discovery responses if versions differ.
+Expected: `agentctl 0.0.5`. The package named `agentctl` on crates.io is unrelated. An existing compatible CLI may be reused; inspect `--help` and discovery responses if versions differ.
 
 To work from a checkout without installing:
 

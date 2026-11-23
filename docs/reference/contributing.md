@@ -43,7 +43,7 @@ On the pinned personal Mac mini, run `build-storage-check` before the native bui
 
 ```sh
 build-storage-check
-cargo-storage +1.91.1 run -p bevy_agent_runner --example counter --locked
+cargo-storage +1.95.1 run -p bevy_agent_runner --example counter --locked
 ```
 
 The supported launcher supplies generated/intermediate output placement and checks storage. Do not add competing output paths or fall back internally after refusal. Other hosts and CI retain their normal Cargo commands.

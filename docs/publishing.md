@@ -23,7 +23,7 @@ Publish these packages in dependency order:
 
 ## Validate from the canonical checkout
 
-Require Rust 1.91 or newer. CI uses Rust 1.91.0; an installed 1.91.x toolchain can validate the minimum supported version locally. Avoid upgrading unrelated dependencies just to update local package versions.
+Require Rust 1.95 or newer. CI uses Rust 1.95.0; an installed 1.95.x toolchain can validate the minimum supported version locally. Avoid upgrading unrelated dependencies just to update local package versions.
 
 ```sh
 cargo fmt --all -- --check
@@ -49,9 +49,9 @@ On the pinned personal Mac mini, first run **`build-storage-check`**, then repla
 
 ```sh
 build-storage-check
-cargo-storage +1.91.1 test --workspace --all-targets --locked
-cargo-storage +1.91.1 test --workspace --doc --locked
-cargo-storage +1.91.1 package --workspace --exclude sample_platformer --locked
+cargo-storage +1.95.1 test --workspace --all-targets --locked
+cargo-storage +1.95.1 test --workspace --doc --locked
+cargo-storage +1.95.1 package --workspace --exclude sample_platformer --locked
 ```
 
 Use an installed toolchain. Keep CI's normal Cargo commands. The guarded launcher reports its output directory and refuses insufficient storage; do not redirect output or fall back to an internal target. Unique evidence and release archives stay outside the generated build pool under the existing host policy.

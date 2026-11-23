@@ -16,10 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Rust 1.91
+      - name: Install Rust 1.95
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.91.0
+          toolchain: 1.95.0
           components: rustfmt, clippy
 
       - uses: Swatinem/rust-cache@v2
@@ -72,10 +72,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Rust 1.91
+      - name: Install Rust 1.95
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.91.0
+          toolchain: 1.95.0
           components: clippy
 
       - uses: Swatinem/rust-cache@v2

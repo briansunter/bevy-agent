@@ -2,12 +2,12 @@
 
 JSON-RPC control for Bevy agent environments over HTTP, WebSocket, and stdio.
 
-Part of [bevy-agent](https://github.com/briansunter/bevy-agent). Requires **Bevy 0.18.1** and **Rust 1.91+**. Version **0.0.4** is experimental; pin all companion crates to the same exact version.
+Part of [bevy-agent](https://github.com/briansunter/bevy-agent). Requires **Bevy 0.19.1** and **Rust 1.95+**. Version **0.0.5** is experimental; pin all companion crates to the same exact version.
 
 ```toml
 [dependencies]
-bevy_agent_remote = "=0.0.4"
-bevy_agent_runner = "=0.0.4"
+bevy_agent_remote = "=0.0.5"
+bevy_agent_runner = "=0.0.5"
 ```
 
 ## Serve a headless environment
@@ -37,7 +37,7 @@ Timed-out mutations return an operation ID. Retrieve the retained result with `a
 Install `bevy_agent_cli` to get the `agentctl` executable, then use a second terminal while your server is running:
 
 ```sh
-cargo install bevy_agent_cli --version 0.0.4 --locked
+cargo install bevy_agent_cli --version 0.0.5 --locked
 agentctl info
 agentctl action-space
 agentctl reset --seed 42

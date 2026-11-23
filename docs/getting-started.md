@@ -2,7 +2,7 @@
 
 Build a small counter environment with a complete manifest and source file. Each action advances one simulation tick. You will save a snapshot, repeat a step, and verify that replay returns to the same state.
 
-**You need:** Rust 1.91 or newer. These examples use Bevy 0.18.1 and the published experimental release 0.0.4.
+**You need:** Rust 1.95 or newer. These examples use Bevy 0.19.1 and the published experimental release 0.0.5.
 
 ::: tip Prefer to explore first?
 [Run the repository example](#run-the-repository-example) without copying any code. To control a running game from another process, follow [HTTP and the CLI](./guides/remote-control.md).
@@ -22,13 +22,13 @@ Replace `Cargo.toml` with:
 name = "my-agent-game"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.91"
+rust-version = "1.95"
 
 [dependencies]
-bevy = { version = "=0.18.1", default-features = false, features = ["std", "bevy_log", "bevy_state", "serialize"] }
-bevy_agent_core = "=0.0.4"
-bevy_agent_runner = "=0.0.4"
-bevy_agent_snapshot = "=0.0.4"
+bevy = { version = "=0.19.1", default-features = false, features = ["std", "bevy_log", "bevy_state", "serialize"] }
+bevy_agent_core = "=0.0.5"
+bevy_agent_runner = "=0.0.5"
+bevy_agent_snapshot = "=0.0.5"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 anyhow = "1"

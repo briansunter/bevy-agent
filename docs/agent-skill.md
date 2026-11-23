@@ -36,7 +36,7 @@ Once installed in your agent's supported skill directory, invoke it as `$bevy-ag
 | `assets/counter/` | Complete standalone Rust project with two regression tests |
 | `agents/openai.yaml` | Display metadata and a default invocation prompt |
 
-Copy the entire `skills/bevy-agent/` directory when moving the skill. Its references and starter are self-contained; the optional platformer and Python examples require the repository. The starter targets Bevy Agent 0.0.4, Bevy 0.18.1, and Rust 1.91+.
+Copy the entire `skills/bevy-agent/` directory when moving the skill. Its references and starter are self-contained; the optional platformer and Python examples require the repository. The starter targets Bevy Agent 0.0.5, Bevy 0.19.1, and Rust 1.95+.
 
 ## What a useful result looks like
 

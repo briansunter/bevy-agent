@@ -6,7 +6,7 @@ Start with the failed boundary: installation, environment construction, a reques
 | --- | --- |
 | Cargo cannot find bevy_agent | Depend on the named runtime crates; there is no umbrella package |
 | Installed CLI is unrelated | Install bevy_agent_cli; its executable is agentctl |
-| Compilation requires a newer Rust | Use Rust 1.91+ and the Bevy 0.18.1 manifest in Getting started |
+| Compilation requires a newer Rust | Use Rust 1.95+ and the Bevy 0.19.1 manifest in Getting started |
 | AgentApp::new returns an error | Install both extractors, declare metadata/catalogs, and register required state before construction |
 | An action is rejected | Query action-space and schema; match the game's supported action and custom JSON Schema |
 | Observation fails validation | Schema the full envelope, including kind, tick, and value |

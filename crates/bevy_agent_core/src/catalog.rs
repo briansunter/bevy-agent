@@ -136,17 +136,17 @@ impl AgentActionCatalog {
                     ));
                 }
             }
-            AgentAction::Custom { value } => {
+            AgentAction::Custom { value }
                 if !self
                     .validators
                     .values()
-                    .any(|validator| validator.is_valid(value))
-                {
-                    return Err(AgentControlError::InvalidAction(
-                        "custom payload matches no registered JSON schema".into(),
-                    ));
-                }
+                    .any(|validator| validator.is_valid(value)) =>
+            {
+                return Err(AgentControlError::InvalidAction(
+                    "custom payload matches no registered JSON schema".into(),
+                ));
             }
+            AgentAction::Custom { .. } => {}
             _ => {}
         }
         Ok(())

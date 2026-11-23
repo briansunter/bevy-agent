@@ -73,7 +73,7 @@ Assert actual game outcomes as well as equal hashes. A checksum can be consisten
 
 ## Add the server after local checks pass
 
-Add `bevy_agent_remote = "=0.0.4"`. This minimal server uses the library's filesystem-disabled defaults:
+Add `bevy_agent_remote = "=0.0.5"`. This minimal server uses the library's filesystem-disabled defaults:
 
 ```rust
 use bevy_agent_remote::{HttpRemoteServer, JsonRpcBridge, RemoteSecurity};

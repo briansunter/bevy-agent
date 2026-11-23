@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Require Bevy 0.19.1 (which needs Rust 1.95 or newer) instead of Bevy 0.18.1. Companion crates are pinned to exact matching versions, now `0.0.5`.
+- Derive `Resource` on the observation and checksum extractors so they carry the resource marker Bevy 0.19 requires.
+- Make snapshot and registry tests independent of entity iteration order. Runtime APIs and snapshot/replay format 3 are unchanged.
+
 ## 0.0.4 — 2026-10-03
 
 - Reorganize the README around runnable examples, integration choices, and the client/server workflow.

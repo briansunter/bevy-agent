@@ -2,14 +2,14 @@
 
 The `agentctl` command-line client for [bevy-agent](https://github.com/briansunter/bevy-agent) JSON-RPC environments.
 
-The Cargo package is named **`bevy_agent_cli`**; the installed executable is **`agentctl`**. Requires **Rust 1.91+**. Version **0.0.4** is experimental.
+The Cargo package is named **`bevy_agent_cli`**; the installed executable is **`agentctl`**. Requires **Rust 1.95+**. Version **0.0.5** is experimental.
 
 [Read the CLI guide](https://briansunter.github.io/bevy-agent/guides/remote-control.html) for installation, a complete server/client workflow, and troubleshooting.
 
 ## Install
 
 ```sh
-cargo install bevy_agent_cli --version 0.0.4 --locked
+cargo install bevy_agent_cli --version 0.0.5 --locked
 ```
 
 For local development, install from a repository checkout:

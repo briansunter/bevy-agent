@@ -2,11 +2,11 @@
 
 Gameplay snapshots and checked restoration for agent-controlled Bevy simulations.
 
-Part of [bevy-agent](https://github.com/briansunter/bevy-agent). Requires **Bevy 0.18.1** and **Rust 1.91+**. Version **0.0.4** is experimental; pin all companion crates to the same exact version.
+Part of [bevy-agent](https://github.com/briansunter/bevy-agent). Requires **Bevy 0.19.1** and **Rust 1.95+**. Version **0.0.5** is experimental; pin all companion crates to the same exact version.
 
 ```toml
 [dependencies]
-bevy_agent_snapshot = "=0.0.4"
+bevy_agent_snapshot = "=0.0.5"
 ```
 
 ## Register authoritative state
