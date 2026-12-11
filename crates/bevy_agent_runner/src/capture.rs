@@ -27,7 +27,7 @@ impl Default for VisualCaptureOptions {
         Self {
             output_dir: PathBuf::from("screenshots"),
             label: None,
-            timeout_frames: 8,
+            timeout_frames: 120,
             source: CaptureSource::Auto,
         }
     }

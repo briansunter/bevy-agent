@@ -122,7 +122,9 @@ fn pump_main_thread_remote(world: &mut World) {
             } else {
                 // An expired render request must release its observer and
                 // captured response even if the GPU never sends a callback.
-                let _ = world.despawn(*entity);
+                if let Ok(entity_mut) = world.get_entity_mut(*entity) {
+                    entity_mut.despawn();
+                }
                 false
             }
         });

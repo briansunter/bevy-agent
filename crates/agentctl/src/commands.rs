@@ -165,7 +165,7 @@ pub(crate) fn build_request(
             let timeout_frames = take_value_option(args, "--timeout-frames")?
                 .map(|value| value.parse::<u32>())
                 .transpose()?
-                .unwrap_or(8);
+                .unwrap_or(120);
             let source = match take_value_option(args, "--source")? {
                 Some(value) => parse_capture_source(&value)?,
                 None => "auto".to_string(),
